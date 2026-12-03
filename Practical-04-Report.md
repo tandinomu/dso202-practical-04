@@ -20,8 +20,6 @@ The aim of this practical is to use Argo CD to deploy an app to Kubernetes the G
 | kubectl (client) | v1.37.1 |
 | Cluster | existing kind cluster `dso202` (1 control plane, 2 workers), Kubernetes v1.37.0 |
 | Argo CD | v3.6.4 (official stable manifest) |
-| Git repo | https://github.com/tandinomu/dso202-practical-04.git |
-| App image | nginxdemos/hello:plain-text |
 
 The internet connection was very slow, so the Argo CD, redis, dex and nginxdemos/hello images were pulled once on the Mac with `docker pull` and loaded into the nodes with `kind load docker-image ... --name dso202`. The Argo CD pull policy was changed to `IfNotPresent` so the pods used the loaded images instead of downloading them again.
 
